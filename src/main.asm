@@ -8,6 +8,8 @@ buffer:       .space 16
 minas_prontas: .word 0
 msg_perdeu:   .asciiz "\nBOOM! Voce perdeu.\n"
 msg_venceu:   .asciiz "\nVoce venceu!\n"
+drones:       .word 1
+msg_sem_drone: .asciiz "Drone ja usado\n"
 
 .text
 .globl main
@@ -24,6 +26,7 @@ jogo:
     lb  $s2,estado($s1)
 
     beq  $s0,1,jogada_bandeira
+    beq  $s0,2,jogada_drone
 
 jogada_abrir:
     bnez $s2,jogada_invalida
@@ -58,6 +61,31 @@ jogada_bandeira:
 guardar_bandeira:
     sb  $t0,estado($s1)
     lb  $t0,mapa($s1)
+    j   jogo
+
+jogada_drone:
+    lw  $t0,minas_prontas
+    beqz $t0,jogada_invalida
+
+    lw  $t0,drones
+    blez $t0,sem_drone
+
+    addi $t0,$t0,-1
+    sw  $t0,drones
+
+    move $a0,$s1
+    jal usar_drone
+
+    jal abrir_em_massa
+
+    jal contar_abertas
+    beq  $v0,108,venceu
+    j   jogo
+
+sem_drone:
+    li  $v0,4
+    la  $a0,msg_sem_drone
+    syscall
     j   jogo
 
 jogada_invalida:
@@ -239,6 +267,9 @@ ler_jogada:
     li  $v0,1
     beq  $t2,'F',lj_casa
 
+    li  $v0,2
+    beq  $t2,'D',lj_casa
+
     j   lj_invalida
 
 lj_casa:
@@ -326,5 +357,43 @@ ca_casa:
 ca_proxima:
     addi $t0,$t0,1
     blt  $t0,128,ca_casa
+
+    jr  $ra
+
+usar_drone:
+    srl  $t5,$a0,4
+    andi $t6,$a0,15
+
+    li  $t7,-1
+
+ud_linha:
+    li  $t8,-1
+
+ud_coluna:
+    add  $t9,$t5,$t7
+    bltz $t9,ud_pular
+    bge  $t9,8,ud_pular
+
+    add  $t2,$t6,$t8
+    bltz $t2,ud_pular
+    bge  $t2,16,ud_pular
+
+    sll  $t4,$t9,4
+    add  $t4,$t4,$t2
+
+    li  $t3,1
+    lb  $t2,mapa($t4)
+    bgez $t2,ud_marcar
+    li  $t3,2
+
+ud_marcar:
+    sb  $t3,estado($t4)
+
+ud_pular:
+    addi $t8,$t8,1
+    ble  $t8,1,ud_coluna
+
+    addi $t7,$t7,1
+    ble  $t7,1,ud_linha
 
     jr  $ra
