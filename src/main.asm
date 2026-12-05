@@ -6,6 +6,8 @@ pede_jogada:  .asciiz "\nJogada: "
 msg_invalida: .asciiz "Jogada invalida\n"
 buffer:       .space 16
 minas_prontas: .word 0
+msg_perdeu:   .asciiz "\nBOOM! Voce perdeu.\n"
+msg_venceu:   .asciiz "\nVoce venceu!\n"
 
 .text
 .globl main
@@ -38,8 +40,12 @@ jogada_abrir:
 abrir_casa:
     li  $t0,1
     sb  $t0,estado($s1)
+    lb  $t0,mapa($s1)
+    bltz $t0,perdeu
 
     jal abrir_em_massa
+    jal contar_abertas
+    beq  $v0,108,venceu
     j   jogo
 
 jogada_bandeira:
@@ -51,6 +57,7 @@ jogada_bandeira:
 
 guardar_bandeira:
     sb  $t0,estado($s1)
+    lb  $t0,mapa($s1)
     j   jogo
 
 jogada_invalida:
@@ -58,6 +65,33 @@ jogada_invalida:
     la  $a0,msg_invalida
     syscall
     j   jogo
+
+perdeu:
+    li  $t0,0
+    li  $t1,1
+
+perdeu_abrir:
+    sb  $t1,estado($t0)
+    addi $t0,$t0,1
+    blt  $t0,128,perdeu_abrir
+
+    jal imprimir_tabuleiro
+
+    li  $v0,4
+    la  $a0,msg_perdeu
+    syscall
+    j   fim
+
+venceu:
+    jal imprimir_tabuleiro
+
+    li  $v0,4
+    la  $a0,msg_venceu
+    syscall
+
+fim:
+    li  $v0,10
+    syscall
 
 imprimir_tabuleiro:
     li  $v0,4
@@ -277,4 +311,20 @@ am_proxima_casa:
     blt  $t0,128,am_casa
 
     bnez $t1,abrir_em_massa
+    jr  $ra
+
+contar_abertas:
+    li  $v0,0
+    li  $t0,0
+
+ca_casa:
+    lb  $t1,estado($t0)
+    bne  $t1,1,ca_proxima
+
+    addi $v0,$v0,1
+
+ca_proxima:
+    addi $t0,$t0,1
+    blt  $t0,128,ca_casa
+
     jr  $ra
