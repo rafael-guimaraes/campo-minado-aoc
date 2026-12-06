@@ -240,7 +240,7 @@ Também com a semente 3 e `A1` como primeira jogada:
 
 ## Vídeo
 
-_(link do vídeo a preencher; conferir se ele abre sem pedir acesso)_
+[Demonstração do Campo Minado com Drone (Google Drive)](https://drive.google.com/file/d/1nwpLee8GbTdj6fwLCXnT_XGxylnDHfF3/view?usp=sharing): 1min55, com legendas.
 
 ## Participação dos integrantes
 
