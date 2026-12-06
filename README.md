@@ -1,5 +1,7 @@
 # Campo Minado com Drone
 
+[![versão: entrega-final](https://img.shields.io/badge/vers%C3%A3o-entrega--final-orange)](https://github.com/rafael-guimaraes/campo-minado-aoc/tree/entrega-final)
+
 ## Apresentação
 
 **Produto:** Campo Minado com Drone, um jogo de Campo Minado em Assembly MIPS para o simulador MARS.
