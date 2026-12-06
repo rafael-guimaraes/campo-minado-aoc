@@ -60,7 +60,6 @@ jogada_bandeira:
 
 guardar_bandeira:
     sb  $t0,estado($s1)
-    lb  $t0,mapa($s1)
     j   jogo
 
 jogada_drone:
@@ -210,7 +209,7 @@ cm_sortear:
     j   cm_sortear                  # caiu em volta da primeira jogada
 
 cm_longe:
-    li  $t4,-9
+    li  $t4,-10                     # o laco abaixo soma 1 nela mesma e ate 8 de vizinhas: no maximo -1
     sb  $t4,mapa($t3)
 
     li  $t7,-1
