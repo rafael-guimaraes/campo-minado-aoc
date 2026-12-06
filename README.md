@@ -251,7 +251,7 @@ Também com a semente 3 e `A1` como primeira jogada:
 | Rafael Augusto | Estrutura inicial do repositório; vetor de estado e impressão do tabuleiro; geração das minas com a contagem das vizinhas |
 | Arthur Sampaio | Representação das minas com valores negativos; leitura e validação da jogada; abertura em massa |
 | Guilherme Flaulines | Bandeiras; drone; primeira versão dos casos de teste |
-| Rafael Moraes | Proteção do primeiro clique (minas sorteadas fora do 3×3 da primeira jogada); revisão final com apoio de IA: correção das minas, uso da pilha, comando de saída, semente para testes, comentários, testes, documentação e preparo do vídeo demonstrativo|
+| Rafael Moraes | Proteção do primeiro clique (minas sorteadas fora do 3×3 da primeira jogada); revisão final com apoio de IA, correção das minas, uso da pilha, comando de saída, semente para testes, comentários, testes, documentação e preparo do vídeo demonstrativo|
 | Nichollas Soares | Fim de jogo: detecção e tratamento da vitória e da derrota, preparo do vídeo demonstrativo|
 
 ## Uso de IA e outras fontes
