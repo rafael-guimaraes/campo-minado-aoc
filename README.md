@@ -4,7 +4,7 @@
 
 **Produto:** Campo Minado com Drone, um jogo de Campo Minado em Assembly MIPS para o simulador MARS.
 
-**Integrantes:** Arthur Sampaio, Bruno Lima, Guilherme Flaulines, Nichollas Soares, Rafael Augusto, Rafael Moraes.
+**Integrantes:** Arthur Sampaio, Guilherme Flaulines, Nichollas Soares, Rafael Augusto, Rafael Moraes.
 
 **Objetivo:** implementar o Campo Minado em MIPS, jogado pelo console do MARS, com uma mecânica a mais: um drone de reconhecimento que revela uma região do tabuleiro uma vez por partida.
 
